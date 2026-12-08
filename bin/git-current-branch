@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#
+# Print the name of the current branch. Useful for automation scripts.
+exec git rev-parse --abbrev-ref HEAD

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# List tags in a more useful way
+set -o pipefail
+
+git tag -l --sort=v:refname | tail -n8

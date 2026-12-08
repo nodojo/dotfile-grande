@@ -1,0 +1,15 @@
+#!/bin/sh -e
+# Usage: git-pruneall [<remote>...]
+# Prune branches from specified remotes, or all remotes when
+# <remote> not specified.
+# shellcheck disable=SC2124
+REMOTES="$@"
+
+test -z "$REMOTES" &&
+REMOTES=$(git remote)
+
+for remote in $REMOTES
+do
+    echo "pruning: $remote"
+    git remote prune "$remote" || true
+done

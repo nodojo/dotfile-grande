@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# Kicks off an interactive rebase of all the commits on your branch
+set -o pipefail
+
+exec git rebase -i $(git rev-parse $(git log master..$(git rev-parse --abbrev-ref HEAD) --oneline | tail -1 | awk '{ print $1 }')^)

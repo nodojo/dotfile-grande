@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# Quick script to purge all the branches that have been merged to a target
+# branch (defaults to master)
+#
+# Usage: git-delete-merged-branches [target-branch]
+#
+# Example:
+#   git-delete-merged-branches
+#   git-delete-merged-branches main
+if [[ $# -ne 1 ]]; then
+  echo "Usage: git-delete-merged-branches [target-branch]"
+  exit 1
+fi
+  mergedInto="master"
+else
+  mergedInto="$1"
+fi
+
+currentBranch=$(git symbolic-ref --short HEAD)
+if [[ "${currentBranch}" != "${mergedInto}" ]]; then
+  echo "You have to be on the same git branch you're using as the merge target"
+  exit 1
+fi
+
+git branch --merged "${mergedInto}" | grep -v "\* ${mergedInto}" | xargs -n 1 git branch -d
