@@ -1,0 +1,4 @@
+#!/bin/sh
+# print external ip
+set -e
+curl -w '%{stdout}\n' ifconfig.me
